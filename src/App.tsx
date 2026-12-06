@@ -281,7 +281,11 @@ function App() {
   } = useWorkspace({ onError: setError, onNotify: flash });
   const openFile = useCallback(
     (...args: Parameters<typeof openFileRaw>) => {
-      if (args[1]?.activate !== false) setSection("notes");
+      if (args[1]?.activate !== false) {
+        setSection("notes");
+        // depuis l'accueil du Vault : on passe aux fiches pour voir la fiche ouverte
+        setNotesView((v) => (v === "dashboard" ? "editor" : v));
+      }
       return openFileRaw(...args);
     },
     [openFileRaw],
