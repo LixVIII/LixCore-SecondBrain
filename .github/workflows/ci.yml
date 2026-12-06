@@ -1,0 +1,25 @@
+# Vérification à chaque push / PR : types, tests, build du front.
+# Sur Linux (moins de minutes GitHub consommées que Windows).
+name: Vérifier
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  front:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Types
+        run: npx tsc --noEmit -p .
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npx vite build

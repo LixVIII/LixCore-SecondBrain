@@ -1,0 +1,12 @@
+# Fins de ligne : LF partout (dépôt et copies de travail), sur tous les PC
+* text=auto eol=lf
+
+# Fichiers binaires (jamais convertis)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary

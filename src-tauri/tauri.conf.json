@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "second-brain-app",
+  "version": "0.4.1",
+  "identifier": "com.lix.secondbrain",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Second Brain",
+        "width": 1200,
+        "height": 800,
+        "decorations": false,
+        "shadow": true,
+        "minWidth": 820,
+        "minHeight": 520
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIxNEUyQzRDMThDODQyMTAKUldRUVFzZ1lUQ3hPSWNhNys2VUFQeXEyc1FMd2ZDajE4L2ZNZUc1Y1VzRUN2WThPS1hSbURucVAK",
+      "endpoints": [
+        "https://github.com/LixVIII/LixCore-SecondBrain/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

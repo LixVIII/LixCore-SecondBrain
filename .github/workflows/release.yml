@@ -1,0 +1,58 @@
+# Publication d'une version : pousser un tag « vX.Y.Z » (même numéro que dans tauri.conf.json).
+# GitHub construit l'installateur Windows, le signe, et le publie dans CE dépôt (public,
+# LixVIII/LixCore-SecondBrain). L'app installée y trouve latest.json et propose la mise à jour.
+#
+# Secret à créer dans ce dépôt (Settings → Secrets and variables → Actions) :
+#   TAURI_SIGNING_PRIVATE_KEY  contenu du fichier %USERPROFILE%\.tauri\second-brain-app.key
+name: Publier une version
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write # créer la release et y déposer l'installateur
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - run: npm ci
+
+      # Patch notes : notes-de-version/<tag>.md s'il existe (affiché sur la release et dans la mise à jour)
+      - name: Notes de version
+        id: notes
+        shell: pwsh
+        run: |
+          $f = "notes-de-version/${{ github.ref_name }}.md"
+          $body = if (Test-Path $f) { Get-Content -Raw -Encoding utf8 $f } else { "Nouvelle version de Second Brain. L'app la propose automatiquement au démarrage." }
+          $d = "EOF_" + [guid]::NewGuid().ToString("N")
+          "body<<$d`n$body`n$d" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        with:
+          tagName: v__VERSION__
+          releaseName: Second Brain v__VERSION__
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true
+          # Les fichiers de mise à jour signés ne sont produits qu'ici (le build local n'a pas besoin de la clé)
+          args: '--config {"bundle":{"createUpdaterArtifacts":true}}'

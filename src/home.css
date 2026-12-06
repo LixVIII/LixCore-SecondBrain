@@ -1,0 +1,164 @@
+/* =========================================================
+ * Accueil redessiné : héros animé, chiffres, idée sur place,
+ * semaine en barres, carte des 12 semaines, outils en tuiles.
+ * ========================================================= */
+.fx-home { max-width: 1280px; margin: 0 auto; padding: 0 36px 60px; }
+
+/* Apparition douce, en cascade (animation-delay posé en ligne) */
+.fx-rise { animation: fx-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Héros */
+/* Héros sobre : aucun fond coloré, juste le texte sur le fond de l'app */
+.fx-hero { position: relative; margin: 0 -36px; padding: 6vh 36px 22px; }
+.fx-wave { display: inline-block; transform-origin: 70% 80%; animation: fx-wave 2.4s ease-in-out 0.6s 2; }
+@keyframes fx-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.fx-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.fx-stat {
+  display: flex;
+  min-width: 110px;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--fx-border);
+  background: color-mix(in srgb, var(--fx-surface) 70%, transparent);
+  padding: 9px 14px;
+  backdrop-filter: blur(10px);
+  animation: fx-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fx-stat-value { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+.fx-stat-label { font-size: 11px; color: var(--fx-faint); }
+.fx-stat.is-streak { border-color: color-mix(in srgb, #fb923c 45%, transparent); background: color-mix(in srgb, #fb923c 10%, transparent); }
+
+/* Idée à capturer */
+.fx-idea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 760px;
+  margin-top: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--fx-border);
+  background: color-mix(in srgb, var(--ui-panel) 75%, transparent);
+  padding: 6px 6px 6px 14px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: text;
+}
+.fx-idea:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+.fx-idea.is-ok { animation: fx-idea-ok 0.6s ease; }
+@keyframes fx-idea-ok { 30% { box-shadow: 0 0 0 6px color-mix(in srgb, #34d399 25%, transparent); border-color: #34d399; } }
+.fx-idea-icon { font-size: 16px; }
+.fx-idea input { min-width: 0; flex: 1; border: 0; background: transparent; padding: 7px 0; font-size: 14px; color: #f4f4f5; outline: none; }
+.fx-idea input::placeholder { color: rgb(255 255 255 / 0.3); }
+.fx-idea-btn { border-radius: 9px; padding: 6px 11px; font-size: 12px; color: var(--fx-muted); transition: background 0.15s, color 0.15s, opacity 0.15s; }
+.fx-idea-btn:hover:not(:disabled) { color: #fff; background: var(--fx-hover); }
+.fx-idea-btn:disabled { opacity: 0.35; }
+.fx-idea-btn.is-main { color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.fx-idea-ok { padding: 0 10px; font-size: 12.5px; font-weight: 600; color: #6ee7b7; animation: fx-rise 0.3s ease both; }
+
+/* Grille 2 colonnes */
+.fx-welcome { container-type: inline-size; }
+.fx-home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+/* Peu de place (barre des fichiers ouverte, petite fenêtre) : une colonne, panneaux côte à côte en haut */
+@container (max-width: 1040px) {
+  .fx-home-grid { display: block; }
+  .fx-home-side { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+  .fx-home-side > * { flex: 1 1 260px; min-width: 0; max-width: 560px; }
+  .fx-heat { max-width: 340px; }
+  .fx-home { padding: 0 24px 48px; }
+  .fx-hero { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+}
+.fx-home-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; margin-top: 34px; }
+.fx-home .fx-cards { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+
+/* Panneaux de droite */
+.fx-panel { border-radius: 14px; border: 1px solid var(--fx-border); background: var(--fx-surface); padding: 14px 16px; }
+.fx-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; color: #e4e4e7; }
+.fx-panel-big { font-size: 24px; font-weight: 700; color: #fff; }
+.fx-panel-sub { font-size: 11px; color: var(--fx-faint); }
+
+/* Semaine : barres qui poussent */
+.fx-week { display: flex; height: 110px; align-items: flex-end; gap: 6px; margin-top: 12px; }
+.fx-week-col { display: flex; height: 100%; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.fx-week-n { font-size: 10px; color: var(--fx-muted); font-variant-numeric: tabular-nums; }
+.fx-week-bar {
+  width: 100%;
+  height: var(--h);
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent2) 70%, transparent));
+  transform-origin: bottom;
+  animation: fx-grow 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.fx-week-bar.is-today { box-shadow: 0 0 14px var(--accent); }
+@keyframes fx-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.fx-week-day { font-size: 10px; text-transform: uppercase; color: var(--fx-faint); }
+
+/* Carte des 12 semaines */
+.fx-heat { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 3px; margin-top: 6px; }
+.fx-heat-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) calc(var(--a) * 100%), rgb(255 255 255 / 0.04));
+  animation: fx-pop 0.4s ease both;
+}
+@keyframes fx-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* À redécouvrir */
+.fx-rediscover { display: flex; width: 100%; flex-direction: column; gap: 4px; margin-top: 8px; border-radius: 10px; padding: 8px 10px; text-align: left; background: rgb(0 0 0 / 0.15); transition: background 0.15s; animation: fx-rise 0.4s ease both; }
+.fx-rediscover:hover { background: var(--fx-hover); }
+
+/* Outils */
+.fx-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.fx-tool {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--fx-border);
+  background: var(--fx-surface);
+  padding: 10px 12px;
+  text-align: left;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.fx-tool:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--fx-hover); box-shadow: 0 12px 30px -18px var(--accent); }
+.fx-tool-icon { grid-row: span 2; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 10px; font-size: 18px; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.fx-tool:hover .fx-tool-icon { animation: fx-rail-pop 0.35s ease; }
+.fx-tool-label { font-size: 13px; font-weight: 600; color: #f4f4f5; }
+.fx-tool-desc { font-size: 11px; color: var(--fx-faint); }
+
+.fx-empty-soft { border-radius: 12px; border: 1px dashed var(--fx-border); padding: 14px 16px; font-size: 12.5px; color: var(--fx-muted); }
+
+/* Tâche cochée : coche, barre, puis disparaît */
+.fx-task-box { display: grid; place-items: center; }
+.fx-task-box span { font-size: 10px; color: #fff; opacity: 0; transform: scale(0.4); transition: opacity 0.2s, transform 0.2s; }
+.fx-task-box:hover span { opacity: 0.6; transform: scale(1); }
+.fx-task.is-checking .fx-task-box { background: var(--accent); border-color: var(--accent); }
+.fx-task.is-checking .fx-task-box span { opacity: 1; transform: scale(1); }
+.fx-task.is-checking .fx-task-text > span:first-child { text-decoration: line-through; color: var(--fx-faint); }
+.fx-task.is-checking { animation: fx-task-done 0.42s ease forwards; }
+@keyframes fx-task-done {
+  60% { opacity: 1; }
+  to { opacity: 0; transform: translateX(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-rise, .fx-stat, .fx-week-bar, .fx-heat-cell, .fx-hero-glow span, .fx-wave { animation: none !important; }
+}
